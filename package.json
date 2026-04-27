@@ -1,0 +1,24 @@
+{
+  "name": "invoice-saas",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev:api": "node ./node_modules/tsx/dist/cli.mjs watch --clear-screen=false ./apps/api/src/server.ts",
+    "build:api": "node ./node_modules/typescript/bin/tsc -p ./apps/api/tsconfig.json",
+    "typecheck:api": "node ./node_modules/typescript/bin/tsc -p ./apps/api/tsconfig.json --noEmit",
+    "test:api": "node --import tsx --test ./apps/api/src/utils/calc-engine.test.ts",
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.1",
+    "prettier": "^3.8.3",
+    "tsx": "^4.21.0",
+    "turbo": "^2.9.6",
+    "typescript": "^6.0.3"
+  }
+}
